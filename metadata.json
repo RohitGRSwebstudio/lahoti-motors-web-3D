@@ -1,0 +1,6 @@
+{
+  "name": "Lahoti Motors — Maruti Suzuki ARENA Digital Showroom",
+  "description": "Luxury digital showroom for Lahoti Motors, Authorised Maruti Suzuki ARENA dealership in Pratap Nagar, Naubad Road, Bidar. Explore all 9 ARENA models in interactive 3D and X-Ray, calculate Bidar on-road pricing, compare models, estimate fuel savings, and book doorstep test drives.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

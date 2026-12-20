@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #F6F5F1;
+  --color-ivory: #F9F8F6;
+  --color-obsidian: #0B0D11;
+  --color-obsidian-surface: #12151C;
+  --color-champagne: #C5A47E;
+  --color-hairline: rgba(11, 13, 17, 0.08);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F6F5F1;
+    color: #0B0D11;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-border {
+  border: 1px solid rgba(11, 13, 17, 0.08);
+}
+
+.hairline-dark {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.shadow-museum {
+  box-shadow: 0 24px 60px -28px rgba(11, 13, 17, 0.14), 0 4px 16px -8px rgba(11, 13, 17, 0.05);
+}
+
+.shadow-museum-hover {
+  box-shadow: 0 36px 80px -26px rgba(11, 13, 17, 0.22), 0 10px 28px -10px rgba(11, 13, 17, 0.08);
+}
+
+/* Scroll-reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal & staggered entrance */
+@keyframes modalSpringIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeUpStagger {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-modal-spring {
+  animation: modalSpringIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-fade {
+  animation: backdropFadeIn 0.26s ease-out forwards;
+}
+
+.animate-stagger-in {
+  opacity: 0;
+  animation: fadeUpStagger 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-panel-fade {
+  animation: panelFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes indicatorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.2;
+  }
+}
+
+.animate-indicator {
+  animation: indicatorBlink 0.9s steps(1, end) infinite;
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.gallery-sheen {
+  transform: translateX(-140%) skewX(-22deg);
+}
+
+.group:hover .gallery-sheen {
+  animation: sheenSweep 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.magnetic-btn {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.magnetic-btn:hover {
+  transform: translateY(-2px);
+}
+
+.magnetic-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Range sliders — luxury monochrome + champagne */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: rgba(11, 13, 17, 0.14);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #0B0D11;
+  border: 2px solid #F9F8F6;
+  box-shadow: 0 2px 10px rgba(11, 13, 17, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  background: #C5A47E;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #0B0D11;
+  border: 2px solid #F9F8F6;
+  box-shadow: 0 2px 10px rgba(11, 13, 17, 0.28);
+  cursor: pointer;
+}
+
+/* Sleek dark studio scrollbar inside modal */
+.obsidian-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.obsidian-scroll::-webkit-scrollbar-track {
+  background: #0B0D11;
+}
+.obsidian-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-modal-spring,
+  .animate-backdrop-fade,
+  .animate-stagger-in,
+  .animate-panel-fade,
+  .animate-indicator {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Print Styles for Official Quote Card */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #0B0D11 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-modal-root {
+    position: static !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .print-quote-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: 1px solid #E5E2DC !important;
+    margin: 0 !important;
+    padding: 32px !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
